@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%23f5b400%27/%3E%3Ctext x=%2750%27 y=%2772%27 font-size=%2765%27 text-anchor=%27middle%27 fill=%27%231a1400%27%3E訳%3C/text%3E%3C/svg%3E">
 <meta name="description" content="Traductor japonés ⇄ español con catálogo de 6 942 caracteres, ruta de aprendizaje estilo Duolingo con conjugación, mapa de Japón por prefecturas, cultura y logros.">
 
-<title>Traductor Japonés ⇄ Español</title>
+<title>Nihongo Studio</title>
 <style>
   :root{
     color-scheme:dark;
@@ -423,6 +423,11 @@
   :root[data-theme="light"] .path{background-image:radial-gradient(circle at 50% 100%,transparent 0 38%,rgba(0,0,0,.05) 39% 43%,transparent 44% 52%,rgba(0,0,0,.05) 53% 57%,transparent 58%),radial-gradient(circle at 50% 100%,transparent 0 38%,rgba(0,0,0,.05) 39% 43%,transparent 44% 52%,rgba(0,0,0,.05) 53% 57%,transparent 58%)}
   .pbub{white-space:nowrap}
   .lbtn{color:#fff}.lbtn:disabled{color:#5b677a}
+  .legc{font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;border-left:4px solid #d94a38;padding-left:16px;margin-top:6px}
+  .legh{color:#d94a38;letter-spacing:.14em;font-size:.8rem;text-transform:uppercase}
+  .legt{margin:6px 0 10px;font-size:1.5rem}.legt small{font-size:.85rem;color:var(--muted);font-weight:400}
+  .legp{line-height:1.75;font-size:1rem;margin:0 0 12px}
+  .legf{font-size:.75rem;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -2747,6 +2752,65 @@ const MAPDIAL={
 
 let MPL={};try{MPL=JSON.parse(kvGet("jp-mapa-v1")||"{}")||{}}catch(e){MPL={}}
 function mpSaveL(){kvSet("jp-mapa-v1",JSON.stringify(MPL))}
+const MAPLEG={
+1:['Koropokkuru','コロポックル','Según el folclore ainu, un pueblo diminuto vivía bajo las hojas de fuki (una planta de hojas enormes) y dejaba regalos de comida en las casas, siempre a escondidas. Cuando alguien intentó verlos, se marcharon para siempre.'],
+2:['La tumba de Cristo','キリストの墓','En el pueblo de Shingō dicen que Jesús llegó a Japón y murió allí a los 106 años, y que su hermano Isukiri murió en la cruz en su lugar. Hay una tumba con una cruz de madera y un festival cada año. Es una leyenda local sin base histórica.'],
+3:['Zashiki-warashi','座敷童子','Es un espíritu con aspecto de niño que vive en ciertas casas antiguas. Se dice que trae fortuna a la familia; si se va, la prosperidad se va con él. En Iwate hay posadas famosas por tener uno.'],
+4:['Los pasajeros fantasma de Sendai','タクシーの乗客','Tras el tsunami de 2011, algunos taxistas contaron que subieron pasajeros que pedían ir a lugares ya destruidos y que al llegar el asiento estaba vacío. Se cuentan con respeto: son relatos de duelo más que de miedo.'],
+5:['Namahage','なまはげ','En la península de Oga, la noche del 31 de diciembre aparecen demonios con máscaras rojas y azules y cuchillos de madera que irrumpen en las casas gritando "¿Hay niños llorones?". Regañan a los perezosos y bendicen a la familia. Es Patrimonio Cultural Inmaterial de la UNESCO.'],
+6:['Las momias vivientes','即身仏','En el Dewa Sanzan, algunos monjes se sometieron a años de dieta extrema para convertirse en sokushinbutsu, "budas vivos". Varios cuerpos momificados siguen en los templos de Yamagata.'],
+7:['Akabeko','赤べこ','Cuando se construía el templo Enzō-ji de Yanaizu, una vaca roja ayudó a los trabajadores a cargar la madera. Hoy el akabeko, una vaquita roja con la cabeza que se mueve, es símbolo de Fukushima y protege de enfermedades.'],
+8:['El aceite de sapo','ガマの油','En el monte Tsukuba se cuenta que un sapo gigante suda un ungüento milagroso cuando se ve en un espejo: el miedo lo hace sudar. Los vendedores ambulantes lo pregonaban con un famoso discurso.'],
+9:['Sesshō-seki, la piedra asesina','殺生石','Cerca de Nasu hay una roca que emite gases venenosos. La leyenda dice que es el cuerpo de Tamamo-no-Mae, un zorro de nueve colas que se hizo pasar por cortesana y fue derrotado; su espíritu envenena todo lo que se acerca.'],
+10:['El tesoro del monte Akagi','赤城山の埋蔵金','Se dice que, al final del shogunato, los Tokugawa escondieron oro en el monte Akagi. Hubo expediciones y hasta programas de televisión para encontrarlo; hasta hoy no se ha hallado nada.'],
+11:['Los lobos de Mitsumine','三峯神社','En el santuario de Mitsumine, en Chichibu, los lobos japoneses (ōkami) se veneran como mensajeros que protegen de incendios y ladrones. Ya no quedan lobos en Japón, pero sus estatuas guardan el santuario.'],
+12:['Yabu-shirazu','八幡の藪知らず','En Ichikawa hay un pequeño bosquecillo de bambú cercado donde, según la leyenda, quien entra no vuelve a salir. Aunque casi no mide nada, nadie lo cruza.'],
+13:['Teke Teke','テケテケ','El fantasma de una joven cortada por la mitad por un tren, que se arrastra con las manos emitiendo un sonido metálico ("teke teke") y busca a sus víctimas para cortarlas por la mitad. Se cuenta en todo Japón; algunas versiones la ubican en Hokkaidō.'],
+14:['Benzaiten y el dragón de Enoshima','江島神社','Un dragón de cinco cabezas devoraba a los niños de la región. La diosa Benzaiten bajó del cielo, se casó con él y lo hizo cambiar de carácter. Desde entonces protege Enoshima.'],
+15:['El tanuki Danzaburō','団三郎狸','En la isla de Sado se dice que Danzaburō, el jefe de todos los tanuki, podía transformarse en cualquier cosa y prestaba dinero a los aldeanos, pero se enojaba si no se lo devolvían.'],
+16:['El aliento del molusco gigante','蜃気楼','En la bahía de Toyama, en primavera, aparecen espejismos de ciudades flotando en el mar. La leyenda antigua decía que un molusco gigante ("shin") soplaba para crear castillos en el aire.'],
+17:['Amamehagi','アマメハギ','En la península de Noto, en invierno, aparecen figuras enmascaradas que van de casa en casa regañando a los niños perezosos. Se parecen a los namahage de Akita y también son patrimonio cultural inmaterial.'],
+18:['Yao Bikuni, la monja de 800 años','八百比丘尼','Una joven de Obama comió carne de sirena sin saberlo y dejó de envejecer. Vio morir a toda su familia durante ocho siglos y se hizo monja. Se dice que murió al fin en una cueva de Fukui.'],
+19:['Konohanasakuya-hime','木花咲耶姫','La diosa del monte Fuji, cuando su esposo dudó de que el hijo fuera suyo, entró en una cabaña y le prendió fuego. Dio a luz sin daño en las llamas para probar su inocencia. Por eso se la venera como protectora contra los incendios.'],
+20:['La roca de Togakushi','戸隠山','Cuando Amaterasu se escondió en una cueva y el mundo se quedó a oscuras, el dios Ame-no-Tajikarao arrancó la puerta de roca y la lanzó por los aires. Cayó en Nagano y se convirtió en el monte Togakushi.'],
+21:['Ryōmen Sukuna','両面宿儺','Según crónicas antiguas, en Hida vivía un ser con dos caras, cuatro brazos y dos pares de piernas, un ogro para el emperador pero un héroe para la gente de las montañas.'],
+22:['El manto de plumas de Miho','羽衣の松','Un pescador encontró en un pino un hermoso manto de plumas. Una doncella celestial le suplicó que se lo devolviera para volver al cielo y, a cambio, bailó para él. El pino de Miho aún existe.'],
+23:['Kusanagi, la espada sagrada','草薙剣','Se guarda en el santuario Atsuta de Nagoya, uno de los tres tesoros imperiales. Se dice que la encontró Susanoo en el cuerpo de un dragón. Nadie la ha visto en siglos.'],
+24:['Suzuka Gozen','鈴鹿御前','Una mujer demonio, o tal vez una diosa, que vivía en las montañas de Suzuka y se enfrentó al general Sakanoue no Tamuramaro. Terminó casándose con él y ayudándole a vencer a otros demonios.'],
+25:['El ciempiés gigante del monte Mikami','三上山の大百足','Un ciempiés enorme rodeaba el monte Mikami. Cuando el héroe Tawara Tōda lo enfrentó, solo lo derrotó al mojar sus flechas con saliva, porque eso mataba a los ciempiés.'],
+26:['Shuten-dōji','酒呑童子','Un jefe oni que vivía en el monte Ōe y secuestraba doncellas de Kioto. El guerrero Minamoto no Raikō y sus hombres lo emborracharon con sake mágico y lo decapitaron, pero su cabeza siguió mordiendo.'],
+27:['La maldición del Coronel','カーネル・サンダース','En 1985, hinchas de los Hanshin Tigers celebraron su campeonato arrojando una estatua del Coronel Sanders al río Dōtonbori. Se dijo que el equipo quedó maldito sin ganar hasta que la estatua fuera rescatada, lo cual ocurrió en 2009.'],
+28:['Okiku y los platos','お菊井戸','En el castillo de Himeji, la sirvienta Okiku fue acusada de romper un plato valioso y la arrojaron a un pozo. Cada noche su espíritu cuenta "uno, dos, tres…" hasta nueve y rompe a llorar porque falta el décimo.'],
+29:['Los ciervos de Nara','奈良の鹿','Según la tradición, el dios Takemikazuchi llegó a Nara montado en un ciervo blanco. Por eso los ciervos son mensajeros de los dioses y durante siglos matar uno se castigaba muy duramente.'],
+30:['Kiyohime y la campana','安珍・清姫','La joven Kiyohime se enamoró del monje Anchin, que la engañó y huyó. Ella se transformó en una serpiente, lo alcanzó en el templo Dōjōji y lo quemó dentro de la campana donde se escondía.'],
+31:['La liebre blanca de Inaba','因幡の白兎','Una liebre engañó a los tiburones para cruzar el mar, pero la descubrieron y la despellejaron. El dios Ōkuninushi la curó con polen de espadaña. Es uno de los mitos más antiguos del Kojiki.'],
+32:['Yamata no Orochi','八岐大蛇','Una serpiente de ocho cabezas y ocho colas devoraba cada año a una doncella en Izumo. El dios Susanoo la emborrachó con sake y la mató; en su cola encontró la espada Kusanagi.'],
+33:['Momotarō y el oni de Kibitsu','桃太郎','Un niño nacido de un melocotón gigante se unió a un perro, un mono y un faisán para derrotar a unos ogros. Se dice que la historia se basa en el príncipe Kibitsuhiko y el demonio Ura.'],
+34:['Los treinta días de yōkai','稲生物怪録','En 1749, un joven de Miyoshi llamado Inō Heitarō se quedó una noche en una casa embrujada y durante 30 días fue visitado por fantasmas, un cuello alargado, una cara gigante… Sin asustarse, los soportó todos. El relato está en un museo de yōkai.'],
+35:['Hōichi el sin orejas','耳なし芳一','El monje ciego Hōichi, que tocaba el biwa, fue llevado cada noche ante una corte de fantasmas Heike para cantar su historia. Para protegerlo escribieron sutras en su cuerpo, pero olvidaron las orejas, que los espectros le arrancaron.'],
+36:['La guerra de los tanuki','阿波狸合戦','En Tokushima se cuenta que dos clanes de tanuki libraron una gran batalla por el liderazgo, dirigidos por Kinchō y Rokuemon. Hoy hay santuarios y estatuas de tanuki por toda la zona.'],
+37:['Nasu no Yoichi','那須与一','En la batalla de Yashima, los Heike colocaron un abanico en un mástil sobre un barco. El arquero Nasu no Yoichi rezó, se metió en el mar y lo derribó de una sola flecha.'],
+38:['La garza de Dōgo','道後温泉','Se dice que Dōgo Onsen fue descubierto cuando una garza blanca herida sumergió su pata en el agua y se curó. Es uno de los baños termales más antiguos de Japón.'],
+39:['Shibaten','シバテン','Es un yōkai de Kōchi del tamaño de un niño que desafía a los viajeros a luchar sumo. Se le ve en los caminos de montaña y en las orillas de los ríos.'],
+40:['El ciruelo volador','飛梅','Cuando Sugawara no Michizane fue desterrado de Kioto a Dazaifu, su ciruelo favorito lo echó tanto de menos que voló en una sola noche hasta su lado. El árbol aún florece en el santuario.'],
+41:['Matsura Sayohime','松浦佐用姫','Cuando su amado partió en barco hacia Corea, Sayohime lo siguió corriendo por el monte Hire, agitando una bufanda hasta convertirse en piedra de tanta espera.'],
+42:['Los cristianos ocultos','隠れキリシタン','Cuando se prohibió el cristianismo, las familias de Nagasaki lo practicaron en secreto durante más de 250 años, disfrazando sus imágenes de Buda y venerando a María como Kannon.'],
+43:['Amabie','アマビエ','En 1846 un ser mitad pez y mitad ave con tres patas salió del mar de Higo (Kumamoto) y predijo seis años de buena cosecha y una epidemia. Pidió que se copiara su imagen para protegerse. Resurgió como amuleto en 2020.'],
+44:['El niño de Usa','宇佐神宮','En Usa, se cuenta que el dios Hachiman se mostró por primera vez como un niño de tres años en un bosquecillo de bambú. Se convirtió en el dios protector de los samuráis.'],
+45:['La cueva de Amaterasu','天岩戸','En Takachiho, la diosa del sol Amaterasu se encerró en una cueva y el mundo quedó a oscuras. Los dioses organizaron una fiesta con baile y risas, y ella salió a mirar. Así volvió la luz.'],
+46:['La estrella de Saigō','西郷星','En 1877, Saigō Takamori murió tras su rebelión. Ese año Marte brilló en el cielo con fuerza inusual, y el pueblo dijo que su espíritu se había convertido en la "estrella de Saigō" para observarlos.'],
+47:['Kijimunā','キジムナー','Espíritus de pelo rojo que viven en los gajumaru (higueras gigantes). Son traviesos y ayudan a los pescadores. Les encanta comer los ojos de los peces y odian los pulpos y el humo de la hoguera.']
+};
+
+let MLG={};try{MLG=JSON.parse(kvGet('jp-leyendas-v1')||'{}')||{}}catch(e){MLG={}}
+let mpLastId=0,mpLastT=0,mpCnt=0;
+function mpLegend(id){
+  const L=MAPLEG[id],p=MAPPREF[id-1];if(!L)return;
+  const nuevo=!MLG[id];MLG[id]=1;kvSet('jp-leyendas-v1',JSON.stringify(MLG));
+  if(window.track)track('ley',Object.keys(MLG).length);
+  pModal('<div class="legc"><div class="legh">🕯 Leyenda de '+esc(p[3].replace(/ \(.*\)/,''))+'</div><h3 class="legt">'+esc(L[0])+' <small>'+esc(L[1])+'</small></h3><p class="legp">'+esc(L[2])+'</p><div class="legf">Folclore popular: los detalles cambian según quien la cuente.'+(nuevo?' <b>¡Leyenda nueva!</b>':'')+' · Leyendas descubiertas: '+Object.keys(MLG).length+' / 47</div><div class="row" style="margin-top:10px"><button class="ghost" id="legSp">🔊 Escuchar el nombre</button></div></div>');
+  const b=document.getElementById('legSp');if(b)b.onclick=()=>speak(L[1]);
+}
 let mpDone=false, mpSel=0, mpQuiz=null, mpOff={};
 function mpNorm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[ōô]/g,'o').replace(/[ūû]/g,'u')}
 function mapInit(){
@@ -2798,7 +2862,7 @@ function mpShow(id){
   '<h5 class="mph">💡 Datos interesantes</h5><p class="mpp">'+esc(MAPFACT[id][0])+'</p><h5 class="mph">📍 Lugares importantes</h5><ul class="mpul">'+MAPFACT[id][1].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+
   '<h5 class="mph">🍜 Comida típica</h5><div class="mpchips">'+(MAPFOOD[id]||[]).map(x=>'<span class="mpfood">'+esc(x)+'</span>').join('')+'</div>'+
   (MAPDIAL[id]?'<h5 class="mph">🗣 Dialecto local</h5>'+MAPDIAL[id].map(d=>'<div class="mpdl"><button class="ghost" data-dsp="'+esc(d[0])+'">🔊</button><div><b>'+esc(d[0])+'</b> <span class="mrd">'+esc(d[1])+'</span><br>'+esc(d[2])+'</div></div>').join(''):'')+
-  '<div class="mpbt"><button class="btn" id="mpSp">🔊 Escuchar</button><button class="btn" id="mpAdd">➕ Al traductor</button><button class="btn" id="mpLrn">'+(MPL[id]?'✅ Aprendida':'☐ Marcar aprendida')+'</button></div>';
+  '<div class="mpq" style="font-weight:400;font-size:.76rem;color:var(--muted);margin-top:8px">🕯 Truco: toca esta prefectura 3 veces seguidas para oír su leyenda.</div><div class="mpbt"><button class="btn" id="mpSp">🔊 Escuchar</button><button class="btn" id="mpAdd">➕ Al traductor</button><button class="btn" id="mpLrn">'+(MPL[id]?'✅ Aprendida':'☐ Marcar aprendida')+'</button></div>';
   $('mpLrn').onclick=()=>mpLearn(id);
   $('mpInfo').querySelectorAll('[data-dsp]').forEach(b=>b.onclick=()=>speak(b.dataset.dsp.replace(/[～~]/g,'')));
   $('mpSp').onclick=()=>speak(p[2]);$('mpAdd').onclick=()=>{insertText(p[1]);pToast('Añadido: '+p[1])};
@@ -2829,7 +2893,9 @@ function mpZoomInit(svg){
 }
 function mpFocus(id){const el=document.querySelector('#mpSvg path[data-id="'+id+'"]');if(!el)return;const b=el.getBBox(),w=Math.max(b.width*2.2,160);
   mpVB={x:b.x+b.width/2-w/2,y:b.y+b.height/2-w*980/960/2,w:w,h:w*980/960};mpClampVB();mpApplyVB()}
-function mpClick(id){if(mpQuiz) return mpAnswer(id);mpShow(id)}
+function mpClick(id){if(mpQuiz) return mpAnswer(id);
+  const now=Date.now();mpCnt=(id===mpLastId&&now-mpLastT<1800)?mpCnt+1:1;mpLastId=id;mpLastT=now;
+  mpShow(id);if(mpCnt>=3){mpCnt=0;mpLegend(id)}}
 function mpLayer(gid,bid){const g=document.getElementById(gid);g.classList.toggle('hide');$(bid).classList.toggle('on',!g.classList.contains('hide'));
   $('mpLineLeg').innerHTML=document.getElementById('mpLines').classList.contains('hide')?'':MAPLINES.map(l=>'<span class="mpln"><i style="background:'+l[1]+'"></i>'+esc(l[0])+'</span>').join('')}
 let mpOnly=false;
@@ -3075,7 +3141,7 @@ document.addEventListener('click',e=>{
 function cuInit(){cuRender()}
 
 /* ================= EXTRAS · GENERAL (tema, datos, offline, logros, meta diaria) ================= */
-const SAVE_KEYS=['jp-aprender-v1','jp-ruta-v1','jp-perfil-v1','jp-hist-v1','jp-mapa-v1','jp-cultura-v1','jp-logros-v1','jp-tema','jp-tcache'];
+const SAVE_KEYS=['jp-leyendas-v1','jp-aprender-v1','jp-ruta-v1','jp-perfil-v1','jp-hist-v1','jp-mapa-v1','jp-cultura-v1','jp-logros-v1','jp-tema','jp-tcache'];
 /* ---- tema ---- */
 function applyTheme(t){document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t==='light'?'light':'dark'}
 let THEME=kvGet('jp-tema')||'dark';applyTheme(THEME);
@@ -3101,6 +3167,8 @@ const BADGES=[
 ['map47','🏆','Cartógrafo','Aprende las 47 prefecturas.',c=>c.mapN>=47],
 ['mapq','🎯','Puntería perfecta','10/10 en un juego del mapa.',c=>c.mapquiz>=10],
 ['cu10','🎎','Curioso cultural','10 consultas en Cultura.',c=>c.cu>=10],
+['ley5','🕯','Cazador de leyendas','Descubre 5 leyendas en el mapa (3 toques seguidos).',c=>c.ley>=5],
+['ley47','👻','Folclorista','Descubre las 47 leyendas.',c=>c.ley>=47],
 ['cuk10','🧠','Sabio de refranes','Domina 10 modismos.',c=>c.cuk>=10],
 ['st3','🔥','Racha de 3','3 días seguidos con actividad.',c=>dayStreak()>=3],
 ['st7','🌋','Racha de 7','7 días seguidos con actividad.',c=>dayStreak()>=7],
@@ -3110,7 +3178,7 @@ const BADGES=[
 const ACT=new Set(['trad','map','cu','lesson','ocr','fav']);
 function track(ev,val){
   const c=GS.cnt;
-  if(typeof val==='number'&&(ev==='mapN'||ev==='cuk'||ev==='mapquiz')){ if(ev==='mapquiz'){c.mapquiz=Math.max(c.mapquiz||0,val)} else c[ev]=val }
+  if(typeof val==='number'&&(ev==='mapN'||ev==='cuk'||ev==='mapquiz'||ev==='ley')){ if(ev==='mapquiz'){c.mapquiz=Math.max(c.mapquiz||0,val)} else c[ev]=val }
   else c[ev]=(c[ev]||0)+1;
   if(ACT.has(ev)){const k=todayKey();GS.days[k]=(GS.days[k]||0)+1;
     if(GS.days[k]>=GS.goal&&!GS.goalDays[k]){GS.goalDays[k]=1;setTimeout(()=>pToast('🎯 ¡Meta diaria cumplida!',2200),300)}}
